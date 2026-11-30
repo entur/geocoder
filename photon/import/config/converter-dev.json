@@ -113,7 +113,6 @@
       "preferredInterchange": 10.0
     },
     "groupOfStopPlaces": {
-      "secondaryGosps": ["NSR:GroupOfStopPlaces:7"],
       "rankAddress": 30
     }
   }
