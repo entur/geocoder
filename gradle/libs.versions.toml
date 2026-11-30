@@ -7,7 +7,7 @@ ktlint-gradle = "14.2.0"
 ktor = "3.6.1"
 logback = "1.6.7"
 logback-encoder = "9.0"
-micrometer = "1.17.2"
+micrometer = "1.18.0"
 shadow = "9.6.1"
 
 [libraries]
