@@ -131,7 +131,8 @@
       "preferredInterchange": 10.0
     },
     "groupOfStopPlaces": {
-      "rankAddress": 30
+      "rankAddress": 30,
+      "liftHubs": true
     }
   },
   "belagenhet": {
