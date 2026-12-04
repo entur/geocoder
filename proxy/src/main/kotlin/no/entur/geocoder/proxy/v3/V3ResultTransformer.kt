@@ -210,29 +210,20 @@ object V3ResultTransformer {
         )
     }
 
-    private fun buildAddress(props: PhotonResult.PhotonProperties, extra: Extra): V3Result.Address? {
-        if (props.street == null &&
-            props.housenumber == null &&
-            props.postcode == null &&
-            extra.locality == null &&
-            props.county == null
-        ) {
-            return null
-        }
-
-        return V3Result.Address(
-            streetName = props.street,
-            houseNumber = props.housenumber,
-            postalCode = props.postcode,
-            locality = extra.locality ?: props.city,
-            localityId = extra.locality_gid,
-            borough = extra.borough,
-            boroughId = extra.borough_gid?.let(InterimIds::canonicaliseBoroughGid),
-            county = props.county,
-            countyId = extra.county_gid,
-            countryCode = iso3ToIso2(extra.country_a),
-        )
-    }
+    private fun buildAddress(props: PhotonResult.PhotonProperties, extra: Extra): V3Result.Address? =
+        V3Result
+            .Address(
+                streetName = props.street,
+                houseNumber = props.housenumber,
+                postalCode = props.postcode,
+                locality = extra.locality ?: props.city,
+                localityId = extra.locality_gid,
+                borough = extra.borough,
+                boroughId = extra.borough_gid?.let(InterimIds::canonicaliseBoroughGid),
+                county = props.county,
+                countyId = extra.county_gid,
+                countryCode = iso3ToIso2(extra.country_a),
+            ).takeIf { it != V3Result.Address() }
 
     private fun determineLayer(source: String?, osmKey: String?, tags: String?): V3Result.Layer =
         when (source) {
