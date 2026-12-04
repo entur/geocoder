@@ -129,6 +129,18 @@ class V3ResultTransformerTest {
     }
 
     @Test
+    fun `address is set when country code is the only field`() {
+        val place = transformSingle(Extra(id = "NSR:StopPlace:64112", source = Source.NSR, country_a = "DEU"))
+        assertEquals(V3Result.Address(countryCode = "de"), place.address)
+    }
+
+    @Test
+    fun `address is null when country code is unknown`() {
+        val place = transformSingle(Extra(id = "NSR:StopPlace:64112", source = Source.NSR, country_a = "XXX"))
+        assertNull(place.address)
+    }
+
+    @Test
     fun `interim OSM PointOfInterest id is canonicalised to TopographicPlace`() {
         // Interim: index docs from a previous converter run carry OSM:PointOfInterest:N.
         val place = transformSingle(Extra(id = "OSM:PointOfInterest:42", source = Source.OSM))
