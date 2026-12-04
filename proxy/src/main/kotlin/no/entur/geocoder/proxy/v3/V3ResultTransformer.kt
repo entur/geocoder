@@ -151,7 +151,11 @@ object V3ResultTransformer {
                 ?.firstOrNull()
                 ?.ifBlank { null }
                 ?.takeIf { it != defaultName }
-        val displayName = defaultName + extra.locality?.let { ", $it" }.orEmpty()
+        val displayName =
+            extra.locality
+                ?.takeIf { it != defaultName }
+                ?.let { "$defaultName, $it" }
+                ?: defaultName
 
         return V3Result.Feature(
             bbox = featureBbox(props.extent),

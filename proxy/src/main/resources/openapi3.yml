@@ -634,7 +634,7 @@ components:
           example: "Oslo Sentralstasjon"
         display:
           type: string
-          description: Formatted name with locality context, suitable for display
+          description: Name with the locality appended, suitable for display. The locality is omitted when it is missing or equals the name.
           example: "Oslo S, Oslo"
 
     Address:

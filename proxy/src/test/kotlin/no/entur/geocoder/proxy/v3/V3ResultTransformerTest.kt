@@ -87,6 +87,19 @@ class V3ResultTransformerTest {
     }
 
     @Test
+    fun `display name omits locality when same as default name`() {
+        val place = transformSingle(Extra(id = "NSR:GroupOfStopPlaces:1", source = Source.NSR, locality = "Oslo"), name = "Oslo")
+        assertEquals("Oslo", place.names.display)
+    }
+
+    @Test
+    fun `display name is locality alone when name is absent`() {
+        val place = transformSingle(Extra(id = "OSM:TopographicPlace:42", source = Source.OSM, locality = "Oslo"), name = null)
+        assertEquals("Oslo", place.names.default)
+        assertEquals("Oslo", place.names.display)
+    }
+
+    @Test
     fun `label is null when same as default name`() {
         val place = transformSingle(Extra(id = "OSM:TopographicPlace:42", source = Source.OSM, alt_name = "Test"))
         assertNull(place.names.label)
@@ -553,6 +566,7 @@ class V3ResultTransformerTest {
         osmValue: String? = null,
         street: String? = null,
         housenumber: String? = null,
+        name: String? = "Test",
     ): V3Result.Place {
         val photonResult =
             PhotonResult(
@@ -562,7 +576,7 @@ class V3ResultTransformerTest {
                             geometry = PhotonGeometry(type = "Point", coordinates = listOf(10.0, 60.0)),
                             properties =
                                 PhotonProperties(
-                                    name = "Test",
+                                    name = name,
                                     osm_key = osmKey,
                                     osm_value = osmValue,
                                     street = street,
