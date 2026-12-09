@@ -4,6 +4,7 @@ set -eu
 
 NOMINATIM_FILE="${1:-nominatim.ndjson}"
 PHOTON_JAR=photon.jar
+ANALYZER="$(dirname "$0")/analyzer.yaml"
 
 fail() {
     echo "Error: $*"
@@ -36,12 +37,15 @@ START_TIME=$(date +%s)
 # to strip Sámi and allé accents. Baked into the index settings, so changing it needs a reimport.
 # -extra-tags ALL is load-bearing: the v3 proxy reads extra.* fields (source, stop_place_role,
 # fare_zones, ...). Narrowing it to an allowlist would drop those from every response.
+# analyzer.yaml: lowercase-only input normalization (the default turns punctuation into spaces)
+# and a few Norwegian abbreviation variants. Import-only.
 java -jar "$PHOTON_JAR" \
         import \
         -j "$IMPORT_THREADS" \
         -import-file "$IMPORT_FILE" \
         -languages no,en \
         -normalization-filters lowercase,scandinavian_folding,asciifolding \
-        -extra-tags ALL
+        -extra-tags ALL \
+        -analyzer "$ANALYZER"
 END_TIME=$(date +%s)
 echo "Created photon_data in $((END_TIME - START_TIME)) seconds."

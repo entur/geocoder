@@ -1,0 +1,11 @@
+- lang: "no"
+  words:
+    - doktor, dokter -> dr
+    - professor -> prof
+    - ingeniør -> ing
+    - gamle -> gml
+    - christian -> chr
+    - johannes -> johs
+    - fylkesvei, fylkesveg -> fv
+    - riksvei, riksveg -> rv
+    - videregående skole -> vgs
