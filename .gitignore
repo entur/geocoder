@@ -18,3 +18,4 @@ photon*jar
 /photon/import/build
 /photon/import/tmp
 .claude
+.openidea
