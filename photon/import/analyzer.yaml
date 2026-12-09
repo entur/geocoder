@@ -1,0 +1,8 @@
+normalization:
+  input:
+    - ":: lower"
+language-defaults-per-country: /BUILTIN/ /language-defaults-per-country.yaml
+variants:
+  - type: lexical
+    rules:
+      - /FILE/ variants-no.yaml
