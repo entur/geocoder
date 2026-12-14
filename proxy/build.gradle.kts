@@ -103,7 +103,7 @@ tasks.withType<ShadowJar> {
     // the EPL notices in the EMF jars. No SPDX id: the aggregate mixes several licences, and
     // the header would declare the whole file as one of them.
     transform<MergeLicenseResourceTransformer> {
-        artifactLicense.set(layout.settingsDirectory.file("LICENSE.md"))
+        artifactLicense.set(layout.settingsDirectory.file("LICENSE.txt"))
         artifactLicenseSpdxId.set("")
         include("about.html", "META-INF/*-LICENSE")
     }
