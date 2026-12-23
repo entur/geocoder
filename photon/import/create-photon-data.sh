@@ -37,8 +37,9 @@ START_TIME=$(date +%s)
 # to strip Sámi and allé accents. Baked into the index settings, so changing it needs a reimport.
 # -extra-tags ALL is load-bearing: the v3 proxy reads extra.* fields (source, stop_place_role,
 # fare_zones, ...). Narrowing it to an allowlist would drop those from every response.
-# analyzer.yaml: lowercase-only input normalization (the default turns punctuation into spaces)
-# and a few Norwegian abbreviation variants. Import-only.
+# analyzer.yaml: lowercase-only input normalization (the default turns punctuation into spaces),
+# reranking rules, and a few Norwegian abbreviation variants. Import-only: serve reads the rules
+# from the index.
 java -jar "$PHOTON_JAR" \
         import \
         -j "$IMPORT_THREADS" \
