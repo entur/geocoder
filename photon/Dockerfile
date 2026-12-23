@@ -19,12 +19,9 @@ COPY ${SYNONYM_FILE} synonyms.json
 # released when the JVM exits (incl. OOMKill), so a leftover lock file is
 # harmless when the same pod restarts this container onto the kept volume.
 #
-# Heap 1536m fits within the 3072Mi container request; keep aligned with
-# helm/geocoder-photon/values.yaml (request >= 50% above heap).
+# JVM flags (heap, GC): JDK_JAVA_OPTIONS in helm/geocoder-photon/values.yaml
+# in entur/geocoder-deployment-config.
 ENTRYPOINT ["java", \
-  "-Xms1536m", "-Xmx1536m", \
-  "-XX:+UseG1GC", "-XX:+UseStringDeduplication", "-XX:MaxGCPauseMillis=75", \
-  "-XX:+ExitOnOutOfMemoryError", \
   "-jar", "photon.jar", \
   "serve", "-default-language", "no", \
   "-synonym-file", "synonyms.json", \
