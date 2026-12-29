@@ -1,6 +1,15 @@
 normalization:
   input:
     - ":: lower"
+  # Required: without it the reranker gets no rules and compares case-sensitively.
+  # The first three are Photon's defaults. NFD does not decompose ø and æ, so map them
+  # to letters it does, and an "o" or "ae" query counts as a near match.
+  reranking:
+    - ":: lower"
+    - ":: NFKC"
+    - "[^[:alnum:] [:Canonical_Combining_Class=Virama:] [,]]+ > ' '"
+    - "ø > ö"
+    - "æ > ä"
 language-defaults-per-country: /BUILTIN/ /language-defaults-per-country.yaml
 variants:
   - type: lexical
