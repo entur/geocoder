@@ -2,8 +2,8 @@
 
 set -euo pipefail
 
-PHOTON_JAR=https://github.com/entur/photon/releases/download/1.3.0-bca194d/photon-1.3.0-bca194d.jar
-PHOTON_JAR_SHA256=18882d1f2ff4b712f738cee5ca15ed5766b8b6d54a80bfb0767d91614ad031ce
+PHOTON_JAR=https://github.com/entur/photon/releases/download/1.3.0-1b102de/photon-1.3.0-1b102de.jar
+PHOTON_JAR_SHA256=367c2801971c0f928481634dcb46e1a5c24a5ba1421b2152316fbc8462b13803
 
 curl -sfL --retry 2 -A "entur-geocoder" -o photon.jar "$PHOTON_JAR" || { echo "ERROR: failed downloading photon.jar from $PHOTON_JAR"; exit 1; }
 
