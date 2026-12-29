@@ -48,5 +48,6 @@ java -jar "$PHOTON_JAR" \
         -normalization-filters lowercase,scandinavian_folding,asciifolding \
         -extra-tags ALL \
         -analyzer "$ANALYZER"
+"$(dirname "$0")/shrink-photon-index.sh"
 END_TIME=$(date +%s)
 echo "Created photon_data in $((END_TIME - START_TIME)) seconds."
