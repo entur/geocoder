@@ -2,7 +2,7 @@
 
 set -eu
 
-VERSION="v0.13.0"
+VERSION="v0.14.0"
 
 SCRIPTDIR=$(cd "$(dirname "$0")"; pwd)
 PHOTONDIR=$(cd "$SCRIPTDIR/.."; pwd)
