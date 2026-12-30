@@ -41,18 +41,25 @@ jobs:
       # The analytics upload needs GCP credentials this public repo doesn't have.
       upload_to_bucket: false
 
+  # Publishing happens in the internal entur/geocoder-deployment-config.
+  # Its .github/dispatch_allowlist.yaml must allow this workflow. Success here
+  # means the dispatch was accepted, not that the publish succeeded.
   trigger-publish:
     if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.repository_owner == 'entur' }}
     needs: api-lint
+    permissions:
+      id-token: write
+    uses: entur/gha-workflow-dispatch/.github/workflows/dispatch.yml@v1
+    with:
+      workflow_type: publish-docs
+      target_repository: entur/geocoder-deployment-config
+
+  # Shows where to find the publish run, since the dispatcher returns no URL.
+  publish-link:
+    needs: [trigger-publish]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    environment: deploy-trigger
     permissions: {}
     steps:
-      - env:
-          GH_TOKEN: ${{ secrets.DEPLOY_TRIGGER_TOKEN }}
-        run: |
-          out=$(gh api -X POST repos/entur/geocoder-deployment-config/actions/workflows/api-docs.yml/dispatches \
-            -f ref=main -f "inputs[ref]=$GITHUB_SHA" -F return_run_details=true)
-          url=$(jq -r '.html_url // empty' <<<"$out" 2>/dev/null || true)
-          echo "Publish run: ${url:-https://github.com/entur/geocoder-deployment-config/actions/workflows/api-docs.yml}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: |
+          echo "Dispatch accepted. Look for \"API Docs run $GITHUB_RUN_ID\" in https://github.com/entur/geocoder-deployment-config/actions/workflows/api-docs.yml" | tee -a "$GITHUB_STEP_SUMMARY"
